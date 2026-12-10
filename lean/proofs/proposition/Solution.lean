@@ -5,5 +5,10 @@ import D5.S3.Combinatorics.Graph.Walks.CompleteSubdivisionResolution
 theorem wishpool_solution : wishpool_target_prop := by
   unfold wishpool_target_prop
   intro n hn S
-  simpa only [farhanSubdivisionGraph, D5.S3.Combinatorics.Graph.Walks.CompleteSubdivisionMetric.graph] using
-    (D5.S3.Combinatorics.Graph.Walks.CompleteSubdivisionResolution.result hn S).1
+  have hGraph : farhanSubdivisionGraph n =
+      D5.S3.Combinatorics.Graph.Walks.CompleteSubdivisionMetric.graph n := by
+    apply SimpleGraph.ext
+    intro x y
+    cases x <;> cases y <;> rfl
+  rw [hGraph]
+  exact (D5.S3.Combinatorics.Graph.Walks.CompleteSubdivisionResolution.result hn S).1
