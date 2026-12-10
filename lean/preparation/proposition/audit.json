@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 3 the graph is the six-cycle, with three original and three inserted vertices. Values n = 0, 1, 2 lie outside the stated family.",
+      "clause": "subdivision",
+      "conclusion": "The graph is exactly an incidence realization of the once-subdivided complete graph described on paper page 21.",
+      "definitions": "Fin n labels the complete graph, Sym2 with the diagonal excluded labels each original edge once, and incidence adjacency replaces each such edge by its two links.",
+      "dependencies": "The definitions use Mathlib Fin, Sym2, Sum, and SimpleGraph, with explicit symmetry and irreflexivity proofs in Target.lean.",
+      "hypotheses": "The manuscript assumes an integer n at least three, so no original loop or repeated subdivision vertex is needed.",
+      "nonvacuity": "Every unordered pair of distinct originals yields a midpoint and two actual edges. For n ≥ 3 the graph is connected and has multiple edges.",
+      "quantifiers": "For each admissible natural n there is one graph on the disjoint sum of the n original vertices and all unordered distinct pairs of originals.",
+      "scope_and_credit": "This definition encodes the k = 1 specialization of the subdivision graph defined in Farhan et al., section 6.1, page 21.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lowest allowed n is included. Empty, full, singleton, original-only, midpoint-only and mixed landmark sets are all quantified.",
+      "clause": "domain-and-landmarks",
+      "conclusion": "The collision obligation holds for every landmark subset, including subsets mixing both vertex classes as the source permits.",
+      "definitions": "Naturals satisfying the lower bound encode precisely the positive integers in the question. The vertex sum includes both original and midpoint classes.",
+      "dependencies": "Set and the finite vertex type suffice to express the source domain, with no additional cardinality bounds or restrictions on landmark selection.",
+      "hypotheses": "The only numeric restriction is 3 ≤ n. Finiteness and connectivity follow from this concrete incidence graph construction.",
+      "nonvacuity": "The domain contains n = 3 and each finite vertex set has at least its empty and full subsets, so the quantifiers have actual instances.",
+      "quantifiers": "The order is universal n with 3 ≤ n followed by universal S, which permits a different unrestricted vertex subset for every n.",
+      "scope_and_credit": "The entire Problem 24 family is included and the landmark convention comes from the general edge multiset resolving definition on page 20.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Endpoint order is irrelevant under min and Sym2, and distances of zero for landmarks at endpoints are included. An empty S produces empty multisets.",
+      "clause": "actual-edges-and-distance",
+      "conclusion": "The two mapped multisets are equal including counts of repeated distances, precisely the indistinguishability relation of the paper.",
+      "definitions": "Adj enforces actual graph edges, s(a,b) is the unordered endpoint pair, and SimpleGraph.dist is shortest-path distance. The mapped multiset preserves multiplicity.",
+      "dependencies": "Mathlib SimpleGraph.dist, min, Set.toFinite, toFinset, Multiset.map and Sym2 supply all the structures used in the expanded profile.",
+      "hypotheses": "Graph connectivity ensures these are ordinary finite shortest-path distances. The selected set has a finset representation because the vertex type is finite.",
+      "nonvacuity": "The graph has actual incidence edges for every n ≥ 3. The distinct Sym2 condition forbids a witness obtained merely by reversing a single edge.",
+      "quantifiers": "For each previously selected n and S, four endpoints witness two distinct unordered actual edges. Each selected vertex contributes to both profiles.",
+      "scope_and_credit": "Page 20 section 6.1 defines minimum endpoint distance and edge multiset representation. The manuscript renames m_G(e|S) as M_S(e) with the same meaning.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equivalence applies also to empty and full landmark sets. The source bound n ≥ 3 excludes edge-free graphs and does not impose any extra bound on S.",
+      "clause": "infinite-dimension-equivalence",
+      "conclusion": "The expanded universal collision proposition is logically equivalent to edge multiset dimension being infinite under the source convention.",
+      "definitions": "A resolving subset makes the profile map injective on actual unordered edges. In the source, infinite dimension denotes absence of any such subset.",
+      "dependencies": "This correspondence uses the paper definition of infinity and elementary finite-set injectivity. The target need not define a separate extended-natural infimum.",
+      "hypotheses": "The graph has finitely many vertices and edges, so every candidate subset has finite cardinality and any nonempty family of resolving subsets has a finite minimum.",
+      "nonvacuity": "There are multiple actual edges in each admissible graph. If a resolving subset exists its finite size gives a finite dimension, so infinity is a genuine obstruction.",
+      "quantifiers": "Negating existence of a resolving subset is equivalent to requiring for every subset a witness pair of distinct actual edges with equal profiles.",
+      "scope_and_credit": "Section 6.1 page 20 states the infinite-dimension convention after Lemma 6.2. This clause formalizes that meaning only for the Problem 24 graph family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal quantifier includes the computed cases n = 3 through 7 and extends to every larger n. It does not impose an upper bound.",
+      "clause": "problem-24",
+      "conclusion": "The registered proposition is the affirmative assertion of infinite dimension for every n ≥ 3, with a collision as its equivalent logical form.",
+      "definitions": "The graph, edge identity and distance multisets are the same notions as the definitions from section 6.1 and the preceding manuscript paragraphs.",
+      "dependencies": "The definitions in the other source clauses and the finite graph framework suffice for the target. Its text imports Mathlib only.",
+      "hypotheses": "The target restricts n precisely by 3 ≤ n and S solely by membership in the full finite vertex type, matching the entire original question.",
+      "nonvacuity": "Each n ≥ 3 defines a nontrivial graph and every subset is considered. A single resolving subset at any such n would falsify the registered proposition.",
+      "quantifiers": "Problem 24 universally quantifies every integer n at least three. The equivalent expanded form universally quantifies every S and existentially quantifies a collision pair.",
+      "scope_and_credit": "Farhan, Klavžar, Kuziak and Yero pose Problem 24 on page 27, while the separately cited TrureTuring result states the full affirmative answer. The general k-family question after Problem 24 is independent.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "747ec5c8f5a766f976755815419424b6433fa94a3d4789d7d646bd29c41b6b60",
+  "repository": "lean4human/L4H-20261210-071028-5503-farhan-2026-complete-subdivision-edge-multiset",
+  "reviewer_operation": "site-review-JeJ3caNrZkrgLa5FILHxXZe6ZOTF5yKsswpW4BYEU_M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I independently read the exact source arXiv:2607.10311v1, pages 20–22 and 27, and compared the frozen README text and Target.lean. The clauses account for the once-subdivided graph, n ≥ 3, the unrestricted full vertex subset, the minimum shortest endpoint distance with multiplicity, distinct unordered actual edges, and the equivalence between universal collisions and infinite dimension. The question following Problem 24 concerns general k and does not belong to this numbered target. The decoded English and Chinese text preserve all of these obligations.",
+  "source_digest": "897deed07d322c86b481a1989de67e09172e4e81c52b6c0b9560772c7abf6073",
+  "target_id": "proposition"
+}
