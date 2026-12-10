@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-071028-5503-farhan-2026-complete-subdivision-edge-multiset",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 3$ be an integer. Form $G=K_n^1$ by inserting one new vertex into every edge of the complete graph $K_n$. For a landmark set $S\\subseteq V(G)$ and an edge $e=\\{u,v\\}\\in E(G)$, let $M_S(e)$ be the multiset consisting of $\\min\\{d_G(z,u),d_G(z,v)\\}$ for each $z\\in S$, where $d_G$ is shortest-path distance in $G$. Each landmark contributes one entry, so repeated distances retain their multiplicities.\n\nThe edge multiset dimension $\\operatorname{edim}_m(G)$ is the smallest cardinality of a landmark set $S$ for which the multisets $M_S(e)$ are pairwise distinct over all edges $e\\in E(G)$. It is $\\infty$ if no such set exists.\n\nIs $\\operatorname{edim}_m(K_n^1)=\\infty$ for every integer $n\\ge 3$? Equivalently, must every $S\\subseteq V(K_n^1)$ give two distinct edges $e,f$ of $K_n^1$ with $M_S(e)=M_S(f)$?",
+          "title": "Edge multiset dimension of once-subdivided complete graphs (Farhan et al., Problem 24)",
+          "value": "The question asks whether shortest-path distance multisets can distinguish the edges of a subdivided complete graph. A positive answer extends the cases with $3\\le n\\le 7$ reported in the paper to the entire family."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 3$ 为整数。在完全图 $K_n$ 的每条边上插入一个新顶点，得到 $G=K_n^1$。对于地标集 $S\\subseteq V(G)$ 和边 $e=\\{u,v\\}\\in E(G)$，令 $M_S(e)$ 为由每个 $z\\in S$ 对应的 $\\min\\{d_G(z,u),d_G(z,v)\\}$ 组成的多重集，其中 $d_G$ 是 $G$ 中的最短路径距离。每个地标贡献一个元素，重复的距离按重数计入。\n\n边多重集维数 $\\operatorname{edim}_m(G)$ 是使得所有边 $e\\in E(G)$ 的多重集 $M_S(e)$ 两两不同的地标集 $S$ 的最小基数。若不存在这样的集合，则边多重集维数为 $\\infty$。\n\n是否对每个整数 $n\\ge 3$ 都有 $\\operatorname{edim}_m(K_n^1)=\\infty$？等价地，是否对任意 $S\\subseteq V(K_n^1)$，都存在 $K_n^1$ 的两条不同边 $e,f$，满足 $M_S(e)=M_S(f)$？",
+          "title": "完全图一次细分后的边多重集维数（Farhan 等，第 24 题）",
+          "value": "本题考察最短路径距离的多重集能否区分细分完全图的各条边。肯定的答案把论文中 $3\\le n\\le 7$ 的结果推广到整个图族。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohammad Farhan",
+          "Sandi Klavžar",
+          "Dorota Kuziak",
+          "Ismael G. Yero"
+        ],
+        "locator": "§7.4, Problem 24, printed and PDF p. 27.",
+        "path": "README.md",
+        "prior_credit": "Farhan, Klavžar, Kuziak and Yero posed Problem 24 and reported computations for n = 3 through 7 in Table 2 and §7.4. TrureTuring's cited Lean theorem answers the full question affirmatively for every n ≥ 3.",
+        "revision": "15da2c508e625336855d75766d43551ce14dedd7",
+        "sha256": "897deed07d322c86b481a1989de67e09172e4e81c52b6c0b9560772c7abf6073"
+      },
+      "state": "preparing",
+      "target_digest": "aab2a7279e8254681b08a2b34b893ef9681aa720e7e9277ad7cd6c90d3b3f934"
+    }
+  }
 }
