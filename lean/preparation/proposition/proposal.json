@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Form $G=K_n^1$ by inserting one new vertex into every edge of the complete graph $K_n$.",
+      "id": "subdivision",
+      "lean_fragment": "abbrev FarhanSubdivisionMidpoint (n : ℕ) := {e : Sym2 (Fin n) // ¬ e.IsDiag}\n\n/-- The original vertices and all midpoints together form the full vertex type. -/\nabbrev FarhanSubdivisionVertex (n : ℕ) := Fin n ⊕ FarhanSubdivisionMidpoint n\n\n/-- Each midpoint is joined to its two original vertices. -/\ndef farhanSubdivisionGraph (n : ℕ) : SimpleGraph (FarhanSubdivisionVertex n) where\n  Adj x y := match x, y with\n    | .inl u, .inr e => u ∈ e.val\n    | .inr e, .inl u => u ∈ e.val\n    | _, _ => False",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph is the finite, connected, simple graph $K_n^1$ for an integer $n\\ge 3$. The landmark set may be any subset of its full vertex set, which includes all original vertices and all inserted vertices.",
+      "id": "domain-and-landmarks",
+      "lean_fragment": "∀ (n : ℕ), 3 ≤ n → ∀ S : Set (FarhanSubdivisionVertex n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a landmark set $S\\subseteq V(G)$ and an edge $e=\\{u,v\\}\\in E(G)$, let $M_S(e)$ be the multiset consisting of $\\min\\{d_G(z,u),d_G(z,v)\\}$ for each $z\\in S$, where $d_G$ is shortest-path distance in $G$. Each landmark contributes one entry, so repeated distances retain their multiplicities.",
+      "id": "actual-edges-and-distance",
+      "lean_fragment": "∃ a b c d : FarhanSubdivisionVertex n,\n      (farhanSubdivisionGraph n).Adj a b ∧\n        (farhanSubdivisionGraph n).Adj c d ∧\n        s(a,b) ≠ s(c,d) ∧\n        S.toFinite.toFinset.val.map\n          (fun z => min ((farhanSubdivisionGraph n).dist z a) ((farhanSubdivisionGraph n).dist z b)) =\n        S.toFinite.toFinset.val.map\n          (fun z => min ((farhanSubdivisionGraph n).dist z c) ((farhanSubdivisionGraph n).dist z d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The edge multiset dimension $\\operatorname{edim}_m(G)$ is the smallest cardinality of a landmark set $S$ for which the multisets $M_S(e)$ are pairwise distinct over all edges $e\\in E(G)$. It is $\\infty$ if no such set exists.",
+      "id": "infinite-dimension-equivalence",
+      "lean_fragment": "  ∀ (n : ℕ), 3 ≤ n → ∀ S : Set (FarhanSubdivisionVertex n),\n    ∃ a b c d : FarhanSubdivisionVertex n,\n      (farhanSubdivisionGraph n).Adj a b ∧\n        (farhanSubdivisionGraph n).Adj c d ∧\n        s(a,b) ≠ s(c,d) ∧\n        S.toFinite.toFinset.val.map\n          (fun z => min ((farhanSubdivisionGraph n).dist z a) ((farhanSubdivisionGraph n).dist z b)) =\n        S.toFinite.toFinset.val.map\n          (fun z => min ((farhanSubdivisionGraph n).dist z c) ((farhanSubdivisionGraph n).dist z d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $\\operatorname{edim}_m(K_n^1)=\\infty$ for every integer $n\\ge 3$? Equivalently, must every $S\\subseteq V(K_n^1)$ give two distinct edges $e,f$ of $K_n^1$ with $M_S(e)=M_S(f)$?",
+      "id": "problem-24",
+      "lean_fragment": "  ∀ (n : ℕ), 3 ≤ n → ∀ S : Set (FarhanSubdivisionVertex n),\n    ∃ a b c d : FarhanSubdivisionVertex n,\n      (farhanSubdivisionGraph n).Adj a b ∧\n        (farhanSubdivisionGraph n).Adj c d ∧\n        s(a,b) ≠ s(c,d) ∧\n        S.toFinite.toFinset.val.map\n          (fun z => min ((farhanSubdivisionGraph n).dist z a) ((farhanSubdivisionGraph n).dist z b)) =\n        S.toFinite.toFinset.val.map\n          (fun z => min ((farhanSubdivisionGraph n).dist z c) ((farhanSubdivisionGraph n).dist z d))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-15da2c508e625336855d75766d43551ce14dedd7",
+  "reading": {
+    "en": {
+      "contribution": "Register the entire Problem 24 assertion as a collision proposition over arbitrary landmark subsets, using unordered actual edges and actual shortest endpoint distances. This formulation retains the full domain and permits a proof or refutation.",
+      "credit": "Mohammad Farhan, Sandi Klavžar, Dorota Kuziak and Ismael G. Yero pose the question in arXiv:2607.10311v1, section 7.4, page 27. Their definitions occur in section 6.1, pages 20–21. The separate TrureTuring declaration at revision 1161e97e2525bf5f234321685d4420c8c52f30a4 gives the affirmative answer.",
+      "motivation": "Determine whether unordered multisets of shortest distances to landmarks can ever distinguish the edges of a once-subdivided complete graph. Table 2 and the discussion of Problem 24 report infinite dimension for n = 3 through 7.",
+      "statement": "Let $n\\ge 3$ be an integer. Form $G=K_n^1$ by inserting one new vertex into every edge of the complete graph $K_n$. For a landmark set $S\\subseteq V(G)$ and an edge $e=\\{u,v\\}\\in E(G)$, let $M_S(e)$ be the multiset consisting of $\\min\\{d_G(z,u),d_G(z,v)\\}$ for each $z\\in S$, where $d_G$ is shortest-path distance in $G$. Each landmark contributes one entry, so repeated distances retain their multiplicities.\n\nThe edge multiset dimension $\\operatorname{edim}_m(G)$ is the smallest cardinality of a landmark set $S$ for which the multisets $M_S(e)$ are pairwise distinct over all edges $e\\in E(G)$. It is $\\infty$ if no such set exists.\n\nIs $\\operatorname{edim}_m(K_n^1)=\\infty$ for every integer $n\\ge 3$? Equivalently, must every $S\\subseteq V(K_n^1)$ give two distinct edges $e,f$ of $K_n^1$ with $M_S(e)=M_S(f)$?",
+      "title": "Edge multiset dimension of once-subdivided complete graphs (Farhan et al., Problem 24)"
+    },
+    "zh": {
+      "contribution": "将第 24 题完整登记为碰撞命题。对每个符合下界的顶点数和全体顶点的任意地标子集，要求两条不同实际无序边的最短端点距离多重集相等。",
+      "credit": "Mohammad Farhan、Sandi Klavžar、Dorota Kuziak 和 Ismael G. Yero 在 arXiv:2607.10311v1 第 7.4 节第 27 页提出第 24 题，相关定义见第 6.1 节第 20–21 页。TrureTuring 固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的独立形式化定理给出肯定答案。",
+      "motivation": "考察一次细分完全图的边能否借助地标到边的最短路径距离多重集全部区分。原论文表 2 及第 24 题之前的文字报告了 n 从 3 到 7 时维数均为无穷。",
+      "statement": "设 $n\\ge 3$ 为整数。在完全图 $K_n$ 的每条边上插入一个新顶点，得到 $G=K_n^1$。对于地标集 $S\\subseteq V(G)$ 和边 $e=\\{u,v\\}\\in E(G)$，令 $M_S(e)$ 为由每个 $z\\in S$ 对应的 $\\min\\{d_G(z,u),d_G(z,v)\\}$ 组成的多重集，其中 $d_G$ 是 $G$ 中的最短路径距离。每个地标贡献一个元素，重复的距离按重数计入。\n\n边多重集维数 $\\operatorname{edim}_m(G)$ 是使得所有边 $e\\in E(G)$ 的多重集 $M_S(e)$ 两两不同的地标集 $S$ 的最小基数。若不存在这样的集合，则边多重集维数为 $\\infty$。\n\n是否对每个整数 $n\\ge 3$ 都有 $\\operatorname{edim}_m(K_n^1)=\\infty$？等价地，是否对任意 $S\\subseteq V(K_n^1)$，都存在 $K_n^1$ 的两条不同边 $e,f$，满足 $M_S(e)=M_S(f)$？",
+      "title": "完全图一次细分后的边多重集维数（Farhan 等，第 24 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071028-5503-farhan-2026-complete-subdivision-edge-multiset",
+  "review_scope": {
+    "boundary_cases": "The n = 3 instance, the remaining computed cases, all greater n, empty S and full S are included. Edge reversal cannot satisfy the distinctness condition.",
+    "correspondence": {
+      "conclusion": "For each n and every set of landmarks there must be an equal-profile pair of distinct actual edges. Under the source infinity convention this is exactly the positive answer.",
+      "correspondence": "The negation of injectivity on the actual edge set for every S is equivalent to the nonexistence of an edge multiset resolving set. Since the finite graph admits only finite landmark cardinalities, this is equivalent to the dimension being infinite.",
+      "definitions": "The disjoint vertex sum and incidence adjacency implement one subdivision per original edge. Actual edge identities are unordered pairs, and mapped multisets retain every shortest endpoint distance with its multiplicity.",
+      "hypotheses": "The source uses integers n ≥ 3 and arbitrary subsets of the finite connected graph. The natural number quantifier with 3 ≤ n captures that complete domain.",
+      "reviewer": "site-review-JeJ3caNrZkrgLa5FILHxXZe6ZOTF5yKsswpW4BYEU_M",
+      "scope": "The current target is the complete numbered Problem 24 and includes all n ≥ 3. The adjacent Problem 20 classification and the two general k-subdivision dimension questions are separate.",
+      "source_statement": "Problem 24 on page 27 asks whether edimm(K_n^1) is infinite for every integer n ≥ 3. Section 6.1 gives the precise definitions on pages 20–21."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the complete incidence graph and expanded multiset equality itself. The separate reference proof calls the fixed TrureTuring result and CI checks its definitional correspondence.",
+    "domains": "Natural n with 3 ≤ n indexes a finite original vertex type and unordered non-diagonal midpoint type. Landmarks range over all subsets of their disjoint union.",
+    "nonvacuity": "The graph contains n(n−1) actual edges for each n ≥ 3 and its finite full vertex set has subsets. Each collision requires two genuinely different edges.",
+    "preparer": "site-publication-15da2c508e625336855d75766d43551ce14dedd7",
+    "reviewer": "site-review-JeJ3caNrZkrgLa5FILHxXZe6ZOTF5yKsswpW4BYEU_M",
+    "source_sha256": "897deed07d322c86b481a1989de67e09172e4e81c52b6c0b9560772c7abf6073",
+    "target_digest": "aab2a7279e8254681b08a2b34b893ef9681aa720e7e9277ad7cd6c90d3b3f934"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammad Farhan",
+      "Sandi Klavžar",
+      "Dorota Kuziak",
+      "Ismael G. Yero"
+    ],
+    "locator": "§7.4, Problem 24, printed and PDF p. 27.",
+    "path": "README.md",
+    "prior_credit": "Farhan, Klavžar, Kuziak and Yero posed Problem 24 and reported computations for n = 3 through 7 in Table 2 and §7.4. TrureTuring's cited Lean theorem answers the full question affirmatively for every n ≥ 3.",
+    "revision": "15da2c508e625336855d75766d43551ce14dedd7",
+    "sha256": "897deed07d322c86b481a1989de67e09172e4e81c52b6c0b9560772c7abf6073"
+  },
+  "source_digest": "897deed07d322c86b481a1989de67e09172e4e81c52b6c0b9560772c7abf6073",
+  "sources": {
+    "README.md": {
+      "sha256": "897deed07d322c86b481a1989de67e09172e4e81c52b6c0b9560772c7abf6073"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- One midpoint for each unordered pair of distinct original vertices. -/\nabbrev FarhanSubdivisionMidpoint (n : ℕ) := {e : Sym2 (Fin n) // ¬ e.IsDiag}\n\n/-- The original vertices and all midpoints together form the full vertex type. -/\nabbrev FarhanSubdivisionVertex (n : ℕ) := Fin n ⊕ FarhanSubdivisionMidpoint n\n\n/-- Each midpoint is joined to its two original vertices. -/\ndef farhanSubdivisionGraph (n : ℕ) : SimpleGraph (FarhanSubdivisionVertex n) where\n  Adj x y := match x, y with\n    | .inl u, .inr e => u ∈ e.val\n    | .inr e, .inl u => u ∈ e.val\n    | _, _ => False\n  symm.symm x y := by cases x <;> cases y <;> simp\n  loopless.irrefl x := by cases x <;> simp\n\n/-- Every landmark set gives the same distance multiset to two distinct graph edges. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 3 ≤ n → ∀ S : Set (FarhanSubdivisionVertex n),\n    ∃ a b c d : FarhanSubdivisionVertex n,\n      (farhanSubdivisionGraph n).Adj a b ∧\n        (farhanSubdivisionGraph n).Adj c d ∧\n        s(a,b) ≠ s(c,d) ∧\n        S.toFinite.toFinset.val.map\n          (fun z => min ((farhanSubdivisionGraph n).dist z a) ((farhanSubdivisionGraph n).dist z b)) =\n        S.toFinite.toFinset.val.map\n          (fun z => min ((farhanSubdivisionGraph n).dist z c) ((farhanSubdivisionGraph n).dist z d))\n",
+    "state": "preparing",
+    "target_digest": "aab2a7279e8254681b08a2b34b893ef9681aa720e7e9277ad7cd6c90d3b3f934"
+  },
+  "target_id": "proposition"
+}
