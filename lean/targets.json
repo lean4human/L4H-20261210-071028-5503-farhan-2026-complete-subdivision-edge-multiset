@@ -24,6 +24,30 @@
           "value": "本题考察最短路径距离的多重集能否区分细分完全图的各条边。肯定的答案把论文中 $3\\le n\\le 7$ 的结果推广到整个图族。"
         }
       },
+      "review": {
+        "boundary_cases": "The n = 3 instance, the remaining computed cases, all greater n, empty S and full S are included. Edge reversal cannot satisfy the distinctness condition.",
+        "correspondence": {
+          "conclusion": "For each n and every set of landmarks there must be an equal-profile pair of distinct actual edges. Under the source infinity convention this is exactly the positive answer.",
+          "correspondence": "The negation of injectivity on the actual edge set for every S is equivalent to the nonexistence of an edge multiset resolving set. Since the finite graph admits only finite landmark cardinalities, this is equivalent to the dimension being infinite.",
+          "definitions": "The disjoint vertex sum and incidence adjacency implement one subdivision per original edge. Actual edge identities are unordered pairs, and mapped multisets retain every shortest endpoint distance with its multiplicity.",
+          "hypotheses": "The source uses integers n ≥ 3 and arbitrary subsets of the finite connected graph. The natural number quantifier with 3 ≤ n captures that complete domain.",
+          "reviewer": "site-review-JeJ3caNrZkrgLa5FILHxXZe6ZOTF5yKsswpW4BYEU_M",
+          "scope": "The current target is the complete numbered Problem 24 and includes all n ≥ 3. The adjacent Problem 20 classification and the two general k-subdivision dimension questions are separate.",
+          "source_statement": "Problem 24 on page 27 asks whether edimm(K_n^1) is infinite for every integer n ≥ 3. Section 6.1 gives the precise definitions on pages 20–21."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the complete incidence graph and expanded multiset equality itself. The separate reference proof calls the fixed TrureTuring result and CI checks its definitional correspondence.",
+        "domains": "Natural n with 3 ≤ n indexes a finite original vertex type and unordered non-diagonal midpoint type. Landmarks range over all subsets of their disjoint union.",
+        "evidence": {
+          "audit_sha256": "ed2221ae7e177fe2bc5adde907028d7abb58e58d812482aaa5caddff33470a5c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "747ec5c8f5a766f976755815419424b6433fa94a3d4789d7d646bd29c41b6b60"
+        },
+        "nonvacuity": "The graph contains n(n−1) actual edges for each n ≥ 3 and its finite full vertex set has subsets. Each collision requires two genuinely different edges.",
+        "preparer": "site-publication-15da2c508e625336855d75766d43551ce14dedd7",
+        "reviewer": "site-review-JeJ3caNrZkrgLa5FILHxXZe6ZOTF5yKsswpW4BYEU_M",
+        "source_sha256": "897deed07d322c86b481a1989de67e09172e4e81c52b6c0b9560772c7abf6073",
+        "target_digest": "aab2a7279e8254681b08a2b34b893ef9681aa720e7e9277ad7cd6c90d3b3f934"
+      },
       "source": {
         "authors": [
           "Mohammad Farhan",
@@ -37,7 +61,7 @@
         "revision": "15da2c508e625336855d75766d43551ce14dedd7",
         "sha256": "897deed07d322c86b481a1989de67e09172e4e81c52b6c0b9560772c7abf6073"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "aab2a7279e8254681b08a2b34b893ef9681aa720e7e9277ad7cd6c90d3b3f934"
     }
   }
